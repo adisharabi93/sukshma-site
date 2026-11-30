@@ -48,6 +48,15 @@ h1{font-size:clamp(38px,6.5vw,64px);line-height:1.05;margin:10px 0 14px}
 .plan li::before{content:"";width:9px;height:9px;flex:none;background:var(--clay);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
 .buy{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border-radius:999px;border:0;background:var(--btn);color:var(--on-btn);font:700 17px/1.2 var(--sans);text-decoration:none;cursor:pointer}
 .buy[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+.more-opts{margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:8px 24px}
+.more-opts h2{font-size:20px;margin:18px 0 4px}
+.opt{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:16px 0;border-top:1px solid var(--line)}
+.opt:first-of-type{border-top:0}
+.opt b{display:block;font-size:18px}
+.opt p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.opt .pr{font-weight:700;white-space:nowrap;margin-inline-start:auto}
+.opt .buy{white-space:nowrap}
+@media (max-width:560px){.opt{flex-wrap:wrap}.opt .pr{margin-inline-start:0}}
 .agree{margin-top:32px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 22px;display:flex;gap:14px;align-items:flex-start}
 .agree input{width:24px;height:24px;margin:3px 0 0;flex:none;accent-color:var(--btn)}
 .agree label{font-weight:500}
@@ -117,6 +126,13 @@ src="https://www.facebook.com/tr?id=1184121697369392&ev=PageView&noscript=1"
 <a class="buy" href="#" data-link="" aria-disabled="true">לרכישת שיעור</a>
 </article>
 </div>
+
+<section class="more-opts" aria-labelledby="more-t">
+<h2 id="more-t">אפשרויות נוספות</h2>
+<div class="opt"><div><b>כרטיסיית היכרות · 3 שיעורים</b><p>חד־פעמית, למצטרפים חדשים. להכיר את הסטודיו לפני שבוחרים מנוי.</p></div><span class="pr">180 ₪</span><a class="buy" href="#" data-link="" aria-disabled="true">לרכישה</a></div>
+<div class="opt"><div><b>לא יכולים להתחייב לפעם בשבוע? כרטיסיית 10 שיעורים</b><p>תקפה ל־3 חודשים מיום הרכישה. לא ניתן להאריך את התוקף או להעביר את הכרטיסייה לאדם אחר.</p></div><span class="pr">700 ₪</span><a class="buy" href="#" data-link="" aria-disabled="true">לרכישה</a></div>
+<div class="opt"><div><b>שיעור נוסף למנויים</b><p>לשיעור מעבר למכסה החודשית, למנויי 4 ו־8 שיעורים.</p></div><span class="pr">65 ₪</span><a class="buy" href="#" data-link="" aria-disabled="true">לרכישה</a></div>
+</section>
 
 <div class="agree">
 <input type="checkbox" id="ok">
