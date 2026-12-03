@@ -116,7 +116,7 @@ src="https://www.facebook.com/tr?id=1184121697369392&ev=PageView&noscript=1"
 </main>
 <script>
 (function(){
-  var P={single:['שיעור בודד',75],intro:['כרטיסיית היכרות',180],card10:['כרטיסיית 10 שיעורים',700],extra:['שיעור נוסף למנויים',65],sub4:['מנוי 4 שיעורים בחודש',260],sub8:['מנוי 8 שיעורים בחודש',460]};
+  var P={trial:['שיעור ניסיון',60],single:['שיעור בודד',75],intro:['כרטיסיית היכרות',180],card10:['כרטיסיית 10 שיעורים',700],extra:['שיעור נוסף למנויים',65],sub4:['מנוי 4 שיעורים בחודש',260],sub8:['מנוי 8 שיעורים בחודש',460]};
   var k=new URLSearchParams(location.search).get('p'); var it=P[k];
   if(it){var el=document.getElementById('what'); if(el) el.textContent=it[0];}
   try{ if(it && window.fbq && !sessionStorage.getItem('sk-p-'+k)){ fbq('track','Purchase',{value:it[1],currency:'ILS',content_name:it[0]}); sessionStorage.setItem('sk-p-'+k,'1'); } }catch(e){ if(it&&window.fbq) fbq('track','Purchase',{value:it[1],currency:'ILS',content_name:it[0]}); }
