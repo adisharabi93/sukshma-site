@@ -95,6 +95,10 @@ a{color:inherit}
 .sched .day{font-family:var(--display);font-size:20px;color:var(--gold);display:block;margin-bottom:6px}
 .sched .cls{display:flex;gap:8px;font-size:16px;padding-block:2px;line-height:1.35}
 .sched time{font-weight:700;min-width:2.9em;direction:ltr;text-align:right}
+.sched .cls s{text-decoration:none}.sched .cls.off s,.sched .cls.off time{text-decoration:line-through;opacity:.6}
+.sched .tag{font-size:13px;font-weight:700;background:var(--gold);color:var(--ink);border-radius:999px;padding:1px 9px;margin-top:3px;white-space:nowrap;text-decoration:none!important;display:inline-block}
+.sched .tag.off{background:rgba(244,236,221,.25);color:var(--cream)}
+.sched .date{font-family:var(--sans);font-size:14px;opacity:.8;margin-inline-start:6px}
 .sched-note{margin-top:22px;font-size:16px;opacity:.9}
 .sched-note a{color:var(--cream);text-underline-offset:4px}
 /* steps */
@@ -117,6 +121,10 @@ a{color:inherit}
 .rv-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px 22px;margin:0;display:flex;flex-direction:column;gap:10px;height:100%}
 .rv-card blockquote{margin:0;font-size:17px}
 .rv-card figcaption{font-size:15px;color:var(--muted)}
+.rv-wrap{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:start}
+.rv-wrap .rv-grid{grid-template-columns:minmax(0,1fr)}
+.rv-video{max-width:300px;aspect-ratio:9/16}
+@media (max-width:760px){.rv-wrap{grid-template-columns:minmax(0,1fr)}.rv-video{max-width:300px}}
 .rv-more{margin-top:18px;font-size:16px}
 .rv-more a{color:var(--clay);font-weight:700;text-underline-offset:4px}
 /* prices */
@@ -184,7 +192,7 @@ a{color:inherit}
 
   <section class="band">
     <div class="wrap sec" id="schedule">
-      <h2>מערכת השעות</h2>
+      <h2 id="sched-title">מערכת השעות</h2>
       <ul class="sched">
         <li><span class="day">שני</span><div class="cls"><time>18:00</time><span>פאוור ויניאסה</span></div></li>
         <li><span class="day">שלישי</span><div class="cls"><time>08:30</time><span>יוגה לבוקר</span></div><div class="cls"><time>17:30</time><span>האטה יוגה</span></div></li>
@@ -193,7 +201,7 @@ a{color:inherit}
         <li><span class="day">שישי</span><div class="cls"><time>09:00</time><span>יוגה לבוקר</span></div></li>
         <li><span class="day">מוצאי שבת</span><div class="cls"><time>18:30</time><span>יוגה ויניאסה</span></div></li>
       </ul>
-      <p class="sched-note">שיעורים של שעה · <a href="https://studio.adi-sukshma.com/">ללוח המעודכן</a></p>
+      <p class="sched-note" id="sched-note">שיעורים של שעה · <a href="https://studio.adi-sukshma.com/">ללוח המעודכן</a></p>
     </div>
   </section>
 
@@ -202,11 +210,14 @@ a{color:inherit}
       <h2 id="rv-title" style="margin:0">מה אומרים עליי</h2>
       <span class="rv-score"><span class="rv-stars" aria-hidden="true">★★★★★</span> <b>5.0</b> · 18 ביקורות בגוגל</span>
     </div>
+    <div class="rv-wrap">
+    <figure class="media rv-video" style="margin-block:0"><video src="/images/studio-testimonials.mp4" poster="/images/studio-testimonials-poster.jpg" muted playsinline controls preload="none" aria-label="סרטון המלצות מהסטודיו"></video></figure>
     <ul class="rv-grid">
       <li><figure class="rv-card"><div class="rv-stars" aria-label="5 כוכבים">★★★★★</div><blockquote>מומלץ מאוד!! שיעורים מעולים, מקצועים מאוד והאווירה באימון ממש נעימה! בלי קשר עדי מורה מעולה שיודעת לגרום ליוגה להיות יותר מסתם פעילות גופנית.</blockquote><figcaption>איתי א. · ביקורת בגוגל</figcaption></figure></li>
       
       <li><figure class="rv-card"><div class="rv-stars" aria-label="5 כוכבים">★★★★★</div><blockquote>עדי מהממת ונעימה, נהנתי ברמות אווירה כיפית ממש!!!</blockquote><figcaption>נטע ס. · ביקורת בגוגל</figcaption></figure></li>
     </ul>
+    </div>
   </section>
 
   <section class="band">
@@ -242,5 +253,32 @@ a{color:inherit}
 </footer>
 
 <a class="wa-float" href="https://wa.me/972525624983?text=%D7%94%D7%99%D7%99%20%D7%A2%D7%93%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A9%D7%99%D7%A2%D7%95%D7%A8%20%D7%A0%D7%99%D7%A1%D7%99%D7%95%D7%9F%20%D7%91%D7%A1%D7%98%D7%95%D7%93%D7%99%D7%95" target="_blank" rel="noopener" aria-label="דברו איתי בוואטסאפ"><svg aria-hidden="true"><use href="#wa-ico"/></svg><span>דברו איתי</span></a>
+
+<script>
+(function(){
+  var list=document.querySelector('#schedule .sched'); if(!list||!window.fetch)return;
+  function ymd(d){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem'}).format(d)}
+  var today=ymd(new Date()), end=ymd(new Date(Date.now()+7*864e5));
+  function esc(t){return String(t||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  fetch('https://studio.adi-sukshma.com/api/classes').then(function(r){return r.json()}).then(function(d){
+    var cs=(d.classes||[]).filter(function(c){return c.date>=today&&c.date<end&&!c.registrationBlocked&&new Date(c.startsAt).getTime()>Date.now()}).sort(function(a,b){return (a.startsAt||'').localeCompare(b.startsAt||'')});
+    if(!cs.length)return;
+    var days={},order=[];
+    cs.forEach(function(c){if(!days[c.date]){days[c.date]={day:c.day,list:[]};order.push(c.date)}days[c.date].list.push(c)});
+    list.innerHTML=order.map(function(k){var dd=k.split('-');
+      return '<li><span class="day">'+esc(days[k].day)+'<span class="date">'+(+dd[2])+'.'+(+dd[1])+'</span></span>'+days[k].list.map(function(c){
+        var tag='';
+        if(c.canceled)tag='<span class="tag off">מבוטל</span>';
+        else if(c.full)tag='<span class="tag">מלא</span>';
+        else if(c.spotsRemaining>0&&c.spotsRemaining<=2)tag='<span class="tag">'+(c.spotsRemaining==1?'מקום אחרון':'נשארו 2 מקומות')+'</span>';
+        else if(c.badge==='אירוע מיוחד')tag='<span class="tag">אירוע מיוחד</span>';
+        return '<div class="cls'+(c.canceled?' off':'')+'"><time>'+esc(c.time)+'</time><span><s>'+esc(c.name)+'</s>'+(tag?'<br>'+tag:'')+'</span></div>';
+      }).join('')+'</li>';
+    }).join('');
+    document.getElementById('sched-title').textContent='השבוע בסטודיו';
+    document.getElementById('sched-note').innerHTML='מתעדכן ישירות מאפליקציית ההרשמה · <a href="https://studio.adi-sukshma.com/">לכל השיעורים והרשמה</a>';
+  }).catch(function(){});
+})();
+</script>
 
 </body></html>
