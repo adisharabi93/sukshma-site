@@ -147,6 +147,11 @@ a{color:inherit}
 .about .bg{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:16px}
 .about .bg li{padding-inline-start:18px;position:relative;opacity:.92}
 .about .bg li::before{content:"";position:absolute;inset-inline-start:0;top:.7em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.gal figure{margin:0;border-radius:22px;overflow:hidden;background:var(--surface);aspect-ratio:3/4;box-shadow:0 14px 32px -24px rgba(43,29,22,.45)}
+.gal img,.gal video{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:760px){.gal{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.gal figure{scroll-snap-align:start}}
 /* place */
 .place{display:grid;gap:10px;font-size:19px}
 .place a{color:var(--clay);font-weight:700;text-underline-offset:4px}
@@ -241,7 +246,17 @@ a{color:inherit}
     </div>
   </section>
 
-  <section class="wrap sec" id="place">
+  <section class="wrap sec" aria-labelledby="gal-title">
+    <h2 id="gal-title">הסטודיו</h2>
+    <p class="sub">חלל עץ מקורה בתוך גינה, עם אור טבעי, צמחים וחימום בחורף.</p>
+    <div class="gal">
+      <figure><img src="/images/studio-space.webp" alt="הסטודיו ריק: רצפת עץ, מזרנים, צמחים וחלונות לגינה" width="900" height="1200" loading="lazy"></figure>
+      <figure><video src="/images/studio-class-stretch.mp4" poster="/images/studio-class-stretch-poster.jpg" muted loop playsinline controls preload="none" aria-label="קטע קצר משיעור בסטודיו"></video></figure>
+      <figure><img src="/images/studio-class-photo.webp" alt="מתאמנות במתיחה קדימה בשיעור בסטודיו" width="900" height="1200" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="place" style="padding-top:0">
     <h2>איפה</h2>
     <div class="place">
       <p>ברנר 17, ראשון לציון · חלל מקורה וסגור לחורף</p>
