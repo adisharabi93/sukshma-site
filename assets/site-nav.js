@@ -24,7 +24,7 @@
   function cur(h){return h.charAt(0)==='/'&&(h===path||h+'/'===location.pathname)}
   var css='#sk-nav{position:sticky;top:0;z-index:60;background:rgba(244,236,221,.96);backdrop-filter:blur(8px);border-bottom:1px solid #D8CAB1;font-family:Heebo,system-ui,sans-serif;direction:rtl;color:#2B1D16}'+
   '#sk-nav *{box-sizing:border-box}#sk-nav .in{max-width:1120px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px}'+
-  '#sk-nav .brand{font-family:"Varela Round",Heebo,sans-serif;font-size:24px;color:#2B1D16;text-decoration:none;margin-inline-end:auto}'+
+  '#sk-nav .brand{font-family:"Varela Round",Heebo,sans-serif;font-size:24px;color:#2B1D16;text-decoration:none;margin-inline-end:auto;display:inline-flex;align-items:center;gap:8px}#sk-nav .brand img{width:44px;height:44px;flex:none;display:block}'+
   '#sk-nav ul{list-style:none;margin:0;padding:0}#sk-nav .top{display:flex;align-items:center;gap:4px}'+
   '#sk-nav .top>li{position:relative}#sk-nav .top>li>a,#sk-nav .top>li>button{display:block;background:none;border:0;font:inherit;font-size:16px;color:#2B1D16;text-decoration:none;padding:10px 12px;border-radius:10px;cursor:pointer}'+
   '#sk-nav .top>li>a:hover,#sk-nav .top>li>button:hover,#sk-nav .top>li>button[aria-expanded=true]{background:#EADFCB}'+
@@ -39,7 +39,7 @@
   '#sk-nav.on .menu{display:block}#sk-nav .top{flex-direction:column;align-items:stretch}#sk-nav .top>li>a,#sk-nav .top>li>button{width:100%;text-align:right;font-size:18px;padding:12px 6px}'+
   '#sk-nav .sub{position:static;display:block;box-shadow:none;border:0;background:none;padding:0 14px 6px}#sk-nav .top>li>button::after{display:none}#sk-nav .top>li>button{font-weight:700;color:#A24E2E;cursor:default}#sk-nav .top>li>button:hover{background:none}#sk-nav .cta{font-size:14px;padding:9px 14px}}';
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
-  var h='<div class="in"><a class="brand" href="/">סוקשמה</a><div class="menu"><ul class="top">';
+  var h='<div class="in"><a class="brand" href="/"><img src="/assets/logo-mark.svg" alt="" width="44" height="44">סוקשמה</a><div class="menu"><ul class="top">';
   MENU.forEach(function(g,i){
     if(g.items){h+='<li><button type="button" aria-expanded="false" aria-controls="sk-sub-'+i+'">'+g.label+'</button><ul class="sub" id="sk-sub-'+i+'">'+g.items.map(function(it){return '<li><a href="'+it.h+'"'+(cur(it.h)?' aria-current="page"':'')+'>'+it.t+'</a></li>'}).join('')+'</ul></li>'}
     else h+='<li><a href="'+g.h+'"'+(cur(g.h)?' aria-current="page"':'')+'>'+g.label+'</a></li>';
