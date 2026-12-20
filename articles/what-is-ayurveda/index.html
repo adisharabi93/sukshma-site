@@ -76,9 +76,10 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 fbq('init', '1184121697369392');
 fbq('track', 'PageView');
 var _sl=0;function sendLead(){if(Date.now()-_sl<3000)return;_sl=Date.now();var n=location.pathname||'/';
-  if(window.fbq)fbq('track','Lead',{content_name:n});
+  if(window.fbq){fbq('track','Lead',{content_name:n});fbq('trackCustom','WhatsAppClick',{content_name:n});}
   var u='https://www.facebook.com/tr?id=1184121697369392&ev=Lead&dl='+encodeURIComponent(location.href)+'&cd[content_name]='+encodeURIComponent(n)+'&ts='+Date.now();
-  try{if(!(navigator.sendBeacon&&navigator.sendBeacon(u)))(new Image()).src=u;}catch(x){(new Image()).src=u;}}
+  try{if(!(navigator.sendBeacon&&navigator.sendBeacon(u)))(new Image()).src=u;}catch(x){(new Image()).src=u;}
+  var w=u.replace('ev=Lead','ev=WhatsAppClick');if(!window.fbq)try{if(!(navigator.sendBeacon&&navigator.sendBeacon(w)))(new Image()).src=w;}catch(x){(new Image()).src=w;}}
 document.addEventListener('pointerdown',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"],a[href^="tel:"]');if(a)sendLead();},true);
 document.addEventListener('click',function(e){
   var a=e.target.closest&&e.target.closest('a[href*="wa.me"],a[href^="tel:"]');
