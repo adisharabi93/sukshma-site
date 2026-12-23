@@ -155,9 +155,11 @@ a{color:inherit}
 .fine{font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding-block:22px 30px;display:grid;gap:6px}
 .fine a{text-underline-offset:3px}
 /* floating whatsapp */
-.wa-float{position:fixed;bottom:max(18px,env(safe-area-inset-bottom,0px));left:18px;z-index:50;display:flex;align-items:center;gap:10px;background:var(--wa);color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:12px 20px 12px 16px;border-radius:999px;box-shadow:0 10px 24px -8px rgba(0,0,0,.45);min-height:56px}
-.wa-float svg{width:28px;height:28px;flex:none}
+.wa-float{position:fixed;bottom:max(18px,env(safe-area-inset-bottom,0px));left:18px;z-index:50;display:flex;align-items:center;justify-content:center;width:60px;height:60px;padding:0;border-radius:50%;background:#1F7A4D;color:#fff;text-decoration:none;box-shadow:0 10px 24px -8px rgba(0,0,0,.45)}
+.wa-float svg{width:34px;height:34px;flex:none}
 .wa-float:hover{background:#17623D}
+.wa-float:focus-visible{outline:3px solid #D69A3A;outline-offset:3px}
+@media print{.wa-float{display:none}}
 @media (max-width:760px){
   .hero{grid-template-columns:minmax(0,1fr);gap:28px;padding-bottom:40px}
   .media{max-width:340px}
@@ -221,5 +223,5 @@ a{color:inherit}
 </section>
 </main>
 <footer class="wrap fine"><div>סוקשמה · עדי מורנו · ברנר 17, ראשון לציון · <a href="tel:+972525624983" dir="ltr" style="white-space:nowrap">052-5624983</a></div><div><a href="/">לאתר הראשי</a> · <a href="/terms/">תקנון</a> · <a href="/privacy/">פרטיות</a></div></footer>
-<a class="wa-float" href="https://wa.me/972525624983?text=%D7%94%D7%99%D7%99%20%D7%A2%D7%93%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93" target="_blank" rel="noopener" aria-label="דברו איתי בוואטסאפ"><svg aria-hidden="true"><use href="#wa-ico"/></svg><span>דברו איתי</span></a>
+<a class="wa-float" href="https://wa.me/972525624983?text=%D7%94%D7%99%D7%99%20%D7%A2%D7%93%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93" target="_blank" rel="noopener" aria-label="דברו איתי בוואטסאפ"><svg aria-hidden="true"><use href="#wa-ico"/></svg></a>
 </body></html>
